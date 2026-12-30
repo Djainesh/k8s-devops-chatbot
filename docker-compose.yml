@@ -1,0 +1,15 @@
+services:
+  chatbot:
+    build: .
+    ports:
+      - "8000:8000" # host:container
+    environment:
+      - GOOGLE_API_KEY=${GOOGLE_API_KEY} # reads from your shell env or .env file
+    volumes:
+      - ./app:/app/app # hot-reload: edit code on host, container sees it
+    command: >
+      uvicorn app.main:app
+      --host 0.0.0.0
+      --port 8000
+      --reload
+    # --reload watches for file changes and restarts automatically (dev only)
